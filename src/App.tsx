@@ -10,6 +10,7 @@ import { DotData, MoodType, MoodRecord, YearStats } from './types';
 import Modal from './components/Modal';
 import Stats from './components/Stats';
 import PreviewModal from './components/PreviewModal';
+import { loadMoods, saveMood } from './storage';
 
 // Constants for 2027 calendar canvas dimensions (4x3 month grid with compact spacing)
 const BASE_WIDTH = 1008;
@@ -145,23 +146,20 @@ export default function App() {
   const [moods, setMoods] = useState<Record<string, MoodRecord>>({});
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch('/api/moods', { signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) {
-          throw new Error('Failed to load moods');
-        }
-        return (await res.json()) as Record<string, MoodRecord>;
-      })
+    let cancelled = false;
+    loadMoods()
       .then((data) => {
-        setMoods(data);
+        if (!cancelled) {
+          setMoods(data);
+        }
       })
       .catch((err) => {
-        if (err instanceof DOMException && err.name === 'AbortError') return;
         console.error('載入心情紀錄失敗:', err);
       });
 
-    return () => controller.abort();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const [selectedDot, setSelectedDot] = useState<DotData | null>(null);
@@ -508,29 +506,12 @@ export default function App() {
     setIsModalOpen(true);
   };
 
-  // Save mood log (and optional photo) to SQLite via Express API, update state, and zoom out to show the full month
+  // Save mood log (and optional photo) to browser storage (IndexedDB with localStorage fallback)
   const handleSaveMood = async (mood: MoodType, note: string, photo?: string) => {
     if (!selectedDot || !selectedDot.isToday) return;
-    const response = await fetch(`/api/moods/${encodeURIComponent(selectedDot.id)}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ mood, note, photo: photo ?? null }),
-    });
-
-    if (!response.ok) {
-      let message = '儲存失敗，請稍後再試。';
-      try {
-        const data = (await response.json()) as { error?: string };
-        if (data.error) message = data.error;
-      } catch {
-        // Ignore JSON parse failure and keep default error message
-      }
-      throw new Error(message);
-    }
-
     const nextRecord: MoodRecord = photo ? { mood, note, photo } : { mood, note };
+    await saveMood(selectedDot.id, nextRecord);
+
     setMoods((prev) => ({
       ...prev,
       [selectedDot.id]: nextRecord,
