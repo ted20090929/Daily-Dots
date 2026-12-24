@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Keyframes and Utility Classes */
+@keyframes pulse-yellow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 210, 95, 0.8), 0 0 15px rgba(255, 210, 95, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(255, 210, 95, 0), 0 0 4px rgba(255, 210, 95, 0);
+  }
+}
+
+.pulse-today {
+  animation: pulse-yellow 2s infinite ease-in-out;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+}
+
+.glass-modal {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Minimalist thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Active drag state */
+.grabbing {
+  cursor: grabbing !important;
+}
+
+/* Prevent text selection when dragging */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Standard hex-based classes for html2canvas compatibility to bypass Tailwind v4 oklch crash */
+.canvas-bg-white {
+  background-color: #ffffff !important;
+}
+.canvas-card-root {
+  background-color: #ffffff !important;
+  border: 1px solid #f3f4f6 !important;
+}
+.canvas-card-header {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+.canvas-card-footer {
+  border-top: 1px solid #e5e7eb !important;
+}
+.canvas-text-title {
+  color: #1f2937 !important;
+}
+.canvas-text-subtitle {
+  color: #9ca3af !important;
+}
+.canvas-text-footer-neutral-400 {
+  color: #a3a3a3 !important;
+}
+.canvas-border-neutral-300 {
+  border: 1.5px dashed #d4d4d4 !important;
+}
+.canvas-border-today {
+  border: 2px solid #FFD25F !important;
+}
+.canvas-border-none {
+  border: none !important;
+}
+.canvas-bg-green-500 {
+  background-color: #22c55e !important;
+}
+.canvas-bg-yellow-400 {
+  background-color: #facc15 !important;
+}
+.canvas-bg-red-400 {
+  background-color: #f87171 !important;
+}
+.canvas-text-white {
+  color: #ffffff !important;
+}
+.canvas-text-neutral-400 {
+  color: #a3a3a3 !important;
+}
+.canvas-legend-good {
+  background-color: #22c55e !important;
+  box-shadow: 0 2px 6px rgba(34, 197, 94, 0.3) !important;
+}
+.canvas-legend-ok {
+  background-color: #facc15 !important;
+  box-shadow: 0 2px 6px rgba(250, 204, 21, 0.3) !important;
+}
+.canvas-legend-bad {
+  background-color: #f87171 !important;
+  box-shadow: 0 2px 6px rgba(248, 113, 113, 0.3) !important;
+}
+.canvas-legend-empty {
+  background-color: #ffffff !important;
+  border: 1px dashed #d4d4d4 !important;
+}
+
+.canvas-promo-container {
+  border-top: 1px dashed #e5e7eb !important;
+  background-color: #fafafa !important;
+}
+.canvas-promo-text {
+  color: #4b5563 !important;
+}
+.canvas-promo-url {
+  color: #b45309 !important;
+  background-color: #fef3c7 !important;
+  border: 1.5px solid #fde68a !important;
+}
+.canvas-month-card {
+  background-color: #fafafa !important;
+  border: 1px solid #e5e7eb !important;
+}
+.canvas-month-card-current {
+  background-color: #fffdf7 !important;
+  border: 1.5px solid #fde68a !important;
+}
+.canvas-month-title {
+  color: #1f2937 !important;
+}
+.canvas-month-en {
+  color: #9ca3af !important;
+}
+.canvas-month-count {
+  color: #6b7280 !important;
+  background-color: #f3f4f6 !important;
+}
+.canvas-month-count-current {
+  color: #b45309 !important;
+  background-color: #fef3c7 !important;
+}
+.canvas-weekday {
+  color: #9ca3af !important;
+}
+.canvas-weekday-weekend {
+  color: #f87171 !important;
+}
+.canvas-photo-dot {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+
+
